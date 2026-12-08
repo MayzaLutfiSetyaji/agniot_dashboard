@@ -10,14 +10,20 @@ const supabase = require('./config/db');
 
 const apiRoutes = require('./routes/apiRoutes');
 const webRoutes = require('./routes/webRoutes');
+const compression = require('compression');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
-app.use(express.static('public'));
+app.use(compression());
+app.use(express.static('public', {
+    maxAge: '1h',
+    etag: true
+}));
 app.use(express.json());
 app.use(cors());
+
 
 //menggunakan rute modular
 app.post('/api/control', (req, res) => {

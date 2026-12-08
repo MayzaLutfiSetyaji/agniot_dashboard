@@ -44,9 +44,16 @@ const exportCSV = async(req, res) => {
         console.error('Gagal mengeksport CSV: ', err.message);
         res.status(500).json({success: false, message: 'Gagal mengeksport data CSV'});
     }
+
+    const {data, error} = await supabase
+    .from('telemetry_logs')
+    .select('id, timestamp, temperature, flame, co2, ai_status')
+    .order('timestamp', { ascending: false })
+    .limit(1000);
 }
 
 module.exports = {
     getTelemetryLogs,
     exportCSV
 };
+
