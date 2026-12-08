@@ -32,6 +32,6 @@ Pengukuran awal dilakukan sebelum perubahan optimasi menggunakan audit **Lightho
 * **Jaringan / Pengujian:** Jalur *reverse tunnel* publik `ngrok` berpotensi memicu *jitter* atau lonjakan durasi sesaat pada pengujian beban[cite: 1, 5]
 
 ## Menjalankan Proyek
-1. Pasang dependensi:
-   ```bash
-   npm install
+```bash
+npm install
+node server.js
